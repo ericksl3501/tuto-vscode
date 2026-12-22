@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Mandala Q50,000</title>
+<meta name="claude:search" content="Mandala chart de 9x9 (método Harada, open window 64) para juntar Q50,000 y pagar deudas. Muestra una meta central, 8 pilares y 64 acciones que se editan y se marcan como logradas, con tareas de hoy, registro de dinero apartado, calculadora de ventas y lista de deudas. Colores de textil guatemalteco sobre índigo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131129);--ink:light-dark(#1b173f,#f1eefc);--soft:light-dark(#5a5678,#b9b4d6);--line:light-dark(#d9d5ea,#3a3563);--field:light-dark(#fff,#1d1a3b);--top:#231c63;--hot:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(16px,calc((100vw - 1240px)/2))}
+header{background:var(--top);color:#fff}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:25px;line-height:1.15;margin:0 0 6px;font-weight:800}
+p{margin:0;max-width:68ch}.soft{color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 40px;align-items:end}
+.sum b{font-size:clamp(34px,5vw,54px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:26px;background:#3b3386;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(45deg,#e5247d 0 9px,#ffd23f 9px 13px,#e5247d 13px 22px,#17a6a0 22px 28px);transition:width .4s}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:grid;gap:3px;font-size:14px;font-weight:600;flex:1 1 120px}
+input,textarea{font-size:16px;line-height:1.4;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid light-dark(#8983ab,#6d67a0);border-radius:4px;padding:9px 10px;min-height:44px;width:100%}
+button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+button.go{background:var(--hot);color:#1b173f;border-color:var(--hot)}
+:focus-visible{outline:3px solid #e5247d;outline-offset:2px}header :focus-visible{outline-color:#fff}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin:10px -4px 0}
+nav button{flex:none}nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#wide{overflow-x:auto;padding:4px;margin:-4px}#wide.all #chart{min-width:680px}
+.block{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:2px}
+.cell{border:0;border-radius:0;padding:5px;min-height:84px;font-weight:400;font-size:clamp(11.5px,1.08vw,14px);line-height:1.2;hyphens:auto;overflow-wrap:break-word;position:relative;background:color-mix(in srgb,var(--c) 15%,var(--bg));color:var(--ink)}
+.cell:hover{background:color-mix(in srgb,var(--c) 30%,var(--bg))}
+.cell.p{background:var(--c);color:#fff;font-weight:800}.cell.g{background:var(--hot);color:#1b173f;font-weight:800}
+.cell small{display:block;font-size:12px;font-weight:600;margin-top:3px}
+.cell.done{background:color-mix(in srgb,var(--c) 48%,var(--bg));text-decoration:line-through}
+.cell.hoy{box-shadow:inset 0 0 0 3px var(--c)}
+.one #chart{grid-template-columns:1fr;max-width:760px;margin:auto}.one .cell{font-size:clamp(13px,2.4vw,18px);min-height:120px;padding:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+ul{list-style:none;margin:14px 0;padding:0}li{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:12px;align-items:center;min-height:52px}
+li label{display:flex;flex:1;align-items:center;gap:12px;font-size:16px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:#c2186b;margin:0}
+li span{flex:1}li b{font-variant-numeric:tabular-nums}li button{border:0;text-decoration:underline;padding:0 8px;color:var(--soft)}
+.row{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;border-top:1px solid var(--line);padding:10px 0}
+.row output{padding:10px 0;font-weight:800;font-variant-numeric:tabular-nums}
+.tot{font-size:20px;font-weight:800;margin:12px 0}
+.debt{background:light-dark(#efecfb,#1b1838)}
+dialog{border:0;border-radius:6px;padding:22px;width:min(460px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0b0826b0}
+dialog .chk{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px}dialog form{display:grid;gap:12px}.acts{display:flex;gap:10px;flex-wrap:wrap}
+footer{font-size:14px;display:grid;gap:12px}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 8px 6px 16px;border-radius:6px;display:flex;gap:12px;align-items:center;z-index:5;max-width:calc(100vw - 32px)}
+@media(max-width:760px){.top,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(3,minmax(0,1fr))}.row>:first-child{grid-column:1/-1}.row output{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="band top">
+<h1 id="title"></h1>
+<div class="sum"><b id="have"></b> <span id="of"></span><p id="pace"></p></div>
+<div class="bar" role="progressbar" aria-label="Avance hacia la meta" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="fill"></i></div>
+<form id="fm"><label>Aparté para deudas (Q)<input id="monto" type="number" inputmode="decimal" min="0.01" step="0.01" required></label><label>De dónde salió<input id="nota" maxlength="80" placeholder="Venta, clase, video"></label><button class="go">Sumar</button></form>
+<form id="fs"><label>Meta (Q)<input id="meta" type="number" min="1" step="1"></label><label>Fecha límite<input id="fecha" type="date"></label></form>
+</header>
+<main>
+<section class="band"><h2>Mi mandala: 8 pilares, 64 acciones</h2><p class="soft">Toca un cuadro para cambiarlo, marcarlo como logrado o pasarlo a hoy.</p>
+<nav id="nav" aria-label="Ver una parte del mandala"></nav><div id="wide"><div id="chart"></div></div></section>
+<section class="band two"><div><h2>Hoy</h2><p class="soft">Máximo tres. Lo que trae dinero va primero.</p><ul id="hoy"></ul></div>
+<div><h2>Dinero apartado</h2><p class="soft">Cuenta solo lo que queda después de tus gastos y va directo a las deudas.</p><ul id="log"></ul></div></section>
+<section class="band"><h2>Qué tengo que vender para llegar</h2><p class="soft">Precios de ejemplo, no son una promesa. Pon los tuyos y mira si la suma alcanza.</p><div id="mix"></div><p class="tot" id="mixt"></p><button id="addmix">Agregar otra venta</button></section>
+<section class="band debt"><h2>Mis deudas, de la más cara a la más barata</h2><p>Paga el mínimo en todas y pon todo lo extra en la primera. Así pagas menos intereses. Baja el saldo cada vez que pagues.</p><div id="debts"></div><p class="tot" id="debtt"></p><button id="adddebt">Agregar deuda</button></section>
+</main>
+<footer class="band"><p id="where" role="status">Guardado en este navegador.</p>
+<div class="acts"><button id="inst" hidden>Instalar en mi computadora</button><button id="bk">Respaldo</button></div>
+<div id="bkbox" hidden><label>Copia este texto para guardarlo, o pega un respaldo y restáuralo<textarea id="bktext" rows="5"></textarea></label><p id="bkmsg" role="status"></p><div class="acts"><button id="bkcopy">Copiar</button><button id="bkload">Restaurar</button></div></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><form id="df"><h2 id="dt"></h2><label>Texto<textarea id="dtext" rows="3" maxlength="90" required></textarea></label><div id="dchecks"><label class="chk"><input type="checkbox" id="ddone">Lograda</label><label class="chk"><input type="checkbox" id="dhoy">Hacer hoy</label></div><div class="acts"><button class="go">Guardar</button><button type="button" id="dx">Cancelar</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Deshacer</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='mandala-q50000';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>Math.max(0,Number(v)||0);
+const q=n=>'Q'+num(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const COL=['#c2186b','#cf2a1c','#b04a00','#6a2c9e','#1556c0','#00727a','#1f7a3a','#3a3db0'],POS=[0,1,2,3,5,6,7,8];
+const PLAN=[
+['Mis deudas claras','Anotar cada deuda, saldo e interés','Sumar el total exacto','Ordenar de mayor a menor interés','Pagar el mínimo de todas a tiempo','Poner todo lo extra en la más cara','No usar tarjeta ni pedir prestado','Pedir constancia al cancelar','Revisar saldos cada domingo'],
+['Dinero rápido','Listar 10 cosas que ya no uso','Vender en Marketplace lo que no uso','Cobrar lo que me deben','Ofrecer un servicio exprés de 48 horas','Buscar trabajo de fin de semana','Escribir a clientes anteriores','Vender un paquete con pago adelantado','Apartar el dinero el mismo día'],
+['Clases de idiomas','Armar un paquete de 12 clases','Poner precio y horarios en una imagen','Dar 3 clases de prueba','Abrir un grupo pequeño','Ofrecer clases a una empresa','Cobrar antes de empezar','Pedir testimonio a cada alumno','Ofrecer renovar en la clase 10'],
+['Videos para negocios','Elegir un solo tipo de negocio','Hacer 3 videos de muestra','Armar paquete de 8 videos al mes','Cobrar 50 % de anticipo','Visitar 5 negocios por semana','Entregar en 5 días o menos','Mostrar un antes y después','Ofrecer un plan mensual fijo'],
+['Conseguir clientes','Escribir a 10 personas al día','Dar seguimiento al día 2 y al 5','Pedir 2 referidos por cliente','Publicar un video útil al día','Poner mi oferta en el perfil','Responder en menos de una hora','Anotar cada prospecto','Cerrar con precio y fecha claros'],
+['Gastar menos','Registrar cada gasto','Cancelar suscripciones sin uso','Poner tope semanal a la comida','Esperar 48 horas antes de comprar','Cocinar en casa 5 días','Bajar mi plan de celular','Abrir una cuenta solo para deudas','Guardar Q500 para emergencias'],
+['Negociar lo que debo','Llamar antes de atrasarme','Pedir una tasa más baja','Pedir que quiten la mora','Preguntar descuento por pago total','Comparar una consolidación','Pedir todo acuerdo por escrito','Proponer una cuota que sí pueda','Decir no a préstamos por app'],
+['Energía y enfoque','Dormir 7 horas','Caminar 30 minutos','Vender 2 horas sin distracciones','Elegir 3 tareas cada noche','Revisar mis números el domingo','Contarle mi meta a alguien','Descansar un día por semana','Celebrar cada Q5,000']];
+const DEF={g:{t:'Ganar Q50,000 y pagar mis deudas'},set:{meta:50000,fecha:'2027-03-31'},
+'x-1':{n:'Paquete de 12 clases',p:1500,c:10},'x-2':{n:'Paquete de 8 videos al mes',p:3000,c:8},'x-3':{n:'Lugar en clase grupal',p:400,c:15},'x-4':{n:'Cosas que ya no uso, en total',p:5000,c:1}};
+PLAN.forEach((r,b)=>{DEF['p'+b]={t:r[0]};r.slice(1).forEach((t,i)=>DEF[`c${b}-${i}`]={t})});
+for(const k of['c0-0','c1-1','c4-0'])DEF[k].hoy=true;
+let S={},db=null,ready=false,pend={},chain=Promise.resolve(),last=null,zoom=innerWidth<680?4:-1,edit=null,timer;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const get=k=>S[k]??DEF[k];
+const list=p=>[...new Set([...Object.keys(DEF),...Object.keys(S)])].filter(k=>k.startsWith(p)&&!get(k).del).map(k=>[k,get(k)]);
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch{return false}};
+function send(k){const v=pend[k];chain=chain.then(()=>db.doc('plan/'+k).set(v)).then(()=>{if(pend[k]===v)delete pend[k];$('where').textContent='Guardado en tu cuenta de Claude. Solo tú lo ves.'},()=>{$('where').textContent='No se pudo guardar en tu cuenta. Quedó en este navegador; haz un respaldo.'})}
+function put(k,v,msg){last=[k,get(k)??{del:true}];write(k,v);if(msg)toast(msg)}
+function write(k,v){S[k]=v;if(!local()&&!db)$('where').textContent='Este navegador no deja guardar. Haz un respaldo antes de cerrar.';if(window.claude){pend[k]=v;if(ready)send(k)}render()}
+function toast(m){$('tt').textContent=m;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)}
+$('undo').onclick=()=>{if(last)write(...last);last=null;$('toast').hidden=true};
+const doneIn=b=>[...Array(8).keys()].filter(i=>get(`c${b}-${i}`).done).length;
+function cell(k,b){const v=get(k),p=k[0]=='p',g=k=='g';return `<button class="cell ${g?'g':p?'p':''} ${v.done?'done':''} ${v.hoy&&!v.done?'hoy':''}" data-k="${k}" style="--c:${COL[b]||COL[0]}" ${v.done?`aria-label="${esc(v.t)}, lograda"`:''}>${esc(v.t)}${p?`<small>${doneIn(b)} de 8</small>`:''}</button>`}
+function block(pos){let h='';for(let i=0;i<9;i++){if(pos==4)h+=i==4?cell('g',0):cell('p'+POS.indexOf(i),POS.indexOf(i));else{const b=POS.indexOf(pos);h+=i==4?cell('p'+b,b):cell(`c${b}-${POS.indexOf(i)}`,b)}}return `<div class="block">${h}</div>`}
+let hold=false;const rows=(id,html)=>{if(!hold&&!$(id).contains(document.activeElement))$(id).innerHTML=html};
+const fld=(k,f,l,v,t='number')=>`<label>${l}<input id="${k}-${f}" data-r="${k}" data-f="${f}" type="${t}" ${t=='number'?'min="0" step="any" inputmode="decimal"':'maxlength="60"'} value="${esc(v)}"></label>`;
+function render(){
+const s=get('set'),log=list('m-').sort((a,b)=>b[1].at-a[1].at),have=log.reduce((a,x)=>a+num(x[1].a),0),meta=num(s.meta)||50000,left=Math.max(0,meta-have),pc=Math.min(100,have/meta*100);
+$('title').textContent=get('g').t;$('have').textContent=q(have);$('of').textContent='de '+q(meta);$('fill').style.width=pc+'%';$('pb').setAttribute('aria-valuenow',Math.round(pc));
+const n=new Date(),[y,m,d]=(s.fecha||'').split('-').map(Number),days=y?Math.round((Date.UTC(y,m-1,d)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5):0;
+$('pace').textContent=!left?'Llegaste a la meta.':days>0?`Faltan ${days} ${days==1?'día':'días'}: ${days>=7?q(Math.ceil(left/(days/7)))+' por semana':q(left)+' en total'}`:'La fecha ya llegó. Elige una nueva.';
+for(const[i,v]of[['meta',meta],['fecha',s.fecha]])if(document.activeElement!==$(i))$(i).value=v;
+const f=document.activeElement?.dataset?.k,z=document.activeElement?.dataset?.z;
+$('nav').innerHTML=[[-1,'Todo'],[4,'Centro'],...POS.map((p,b)=>[p,get('p'+b).t])].map(([p,t])=>`<button data-z="${p}" aria-pressed="${p==zoom}">${esc(t)}</button>`).join('');
+$('wide').className=zoom<0?'all':'one';$('chart').innerHTML=zoom<0?[...Array(9).keys()].map(block).join(''):block(zoom);
+if(f)document.querySelector(`[data-k="${f}"]`)?.focus({preventScroll:true});if(z)document.querySelector(`[data-z="${z}"]`)?.focus({preventScroll:true});
+const h=list('c').filter(x=>x[1].hoy);
+$('hoy').innerHTML=h.map(([k,v])=>`<li><label><input type="checkbox" data-h="${k}" ${v.done?'checked':''}>${esc(v.t)}</label><button data-off="${k}" aria-label="Quitar de hoy: ${esc(v.t)}">Quitar</button></li>`).join('')||'<li>Nada para hoy. Toca un cuadro del mandala y marca «Hacer hoy».</li>';
+$('log').innerHTML=log.map(([k,v])=>`<li><b>${q(v.a)}</b><span>${esc(v.n||'Sin nota')} · ${new Date(v.at).toLocaleDateString('es-GT',{day:'numeric',month:'short'})}</span><button data-del="${k}" aria-label="Borrar ${q(v.a)}">Borrar</button></li>`).join('')||'<li>Todavía no hay nada. Anota arriba tu primer monto, aunque sean Q50.</li>';
+const x=list('x-'),xt=x.reduce((a,e)=>a+num(e[1].p)*num(e[1].c),0);
+rows('mix',x.map(([k,v])=>`<div class="row">${fld(k,'n','Qué vendo',v.n,'text')}${fld(k,'p','Precio (Q)',v.p)}${fld(k,'c','Cuántas',v.c)}<output id="${k}-o"></output><button data-del="${k}">Borrar</button></div>`).join(''));
+for(const[k,v]of x)if($(k+'-o'))$(k+'-o').textContent=q(num(v.p)*num(v.c));
+$('mixt').textContent=`Suma ${q(xt)}. `+(xt>=meta?'Alcanza para la meta, antes de costos.':`Faltan ${q(meta-xt)} para la meta.`);
+const D=list('d-').sort((a,b)=>num(b[1].i)-num(a[1].i)),dt=D.reduce((a,e)=>a+num(e[1].s),0),mt=D.reduce((a,e)=>a+num(e[1].m),0);
+rows('debts',D.map(([k,v])=>`<div class="row">${fld(k,'n','A quién le debo',v.n,'text')}${fld(k,'s','Saldo (Q)',v.s)}${fld(k,'i','Interés anual %',v.i)}${fld(k,'m','Mínimo al mes (Q)',v.m)}<button data-del="${k}">Borrar</button></div>`).join(''));
+$('debtt').textContent=D.length?`Debo ${q(dt)}. Mínimos del mes: ${q(mt)}.`:'Agrega tu primera deuda. Es el paso que ordena todo lo demás.';
+}
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const o=t.dataset;
+if(o.z){zoom=+o.z;render()}else if(o.k)open(o.k);else if(o.del){t.blur();put(o.del,{del:true},'Borrado')}else if(o.off)put(o.off,{...get(o.off),hoy:false},'Quitado de hoy')});
+document.addEventListener('change',e=>{const o=e.target.dataset;
+if(o.h)put(o.h,{...get(o.h),done:e.target.checked},e.target.checked?'Lograda':'Pendiente otra vez');
+else if(o.r&&!get(o.r)?.del){hold=true;put(o.r,{...get(o.r),[o.f]:e.target.type=='number'?num(e.target.value):e.target.value});hold=false}
+else if(e.target.id=='meta'&&num(e.target.value))put('set',{...get('set'),meta:num(e.target.value)},'Meta cambiada');
+else if(e.target.id=='fecha'&&e.target.value)put('set',{...get('set'),fecha:e.target.value},'Fecha cambiada')});
+for(const i of['mix','debts'])$(i).addEventListener('focusout',()=>setTimeout(render));
+$('fs').onsubmit=e=>{e.preventDefault();document.activeElement.blur()};
+$('fm').onsubmit=e=>{e.preventDefault();const a=num($('monto').value);if(!a)return;put(uid('m-'),{a,n:$('nota').value.trim(),at:Date.now()},q(a)+' más cerca');e.target.reset()};
+const add=(p,v)=>{const k=uid(p);put(k,v);$(k+'-n').focus()};
+$('addmix').onclick=()=>add('x-',{n:'',p:0,c:1});$('adddebt').onclick=()=>add('d-',{n:'',s:0,i:0,m:0});
+function open(k){edit=k;const v=get(k),c=k[0]=='c';$('dt').textContent=k=='g'?'Meta central':c?get('p'+k[1]).t:'Pilar';$('dtext').value=v.t;$('dchecks').hidden=!c;$('ddone').checked=!!v.done;$('dhoy').checked=!!v.hoy;$('dlg').showModal()}
+$('dx').onclick=()=>$('dlg').close();
+$('df').onsubmit=e=>{e.preventDefault();const t=$('dtext').value.trim();if(!t)return;$('dlg').close();put(edit,edit[0]=='c'?{t,done:$('ddone').checked,hoy:$('dhoy').checked}:{t},'Guardado')};
+$('bk').onclick=()=>{$('bkbox').hidden=!$('bkbox').hidden;$('bktext').value=JSON.stringify(S);$('bkmsg').textContent=''};
+$('bkcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('bktext').value);$('bkmsg').textContent='Copiado.'}catch{$('bktext').select();$('bkmsg').textContent='Presiona Ctrl+C para copiar.'}};
+$('bkload').onclick=()=>{try{const o=JSON.parse($('bktext').value);if(!o||typeof o!='object'||Array.isArray(o))throw 0;const ok=Object.entries(o).filter(([k,v])=>/^(g|set|p[0-7]|c[0-7]-[0-7]|[xmd]-[a-z0-9]+)$/.test(k)&&v&&typeof v=='object');for(const[k,v]of ok)write(k,v);last=null;$('bkmsg').textContent=`Listo: ${ok.length} cambios restaurados.`}catch{$('bkmsg').textContent='Ese texto no es un respaldo válido.'}};
+const DR=['monto','nota','dtext'];
+window.claude?.hot?.snapshot(()=>({zoom,edit:$('dlg').open?edit:null,done:$('ddone').checked,hoy:$('dhoy').checked,v:DR.map(i=>$(i).value)}));
+const start=d=>{if(d&&d.v){zoom=d.zoom;if(d.edit)open(d.edit);DR.forEach((i,n)=>$(i).value=d.v[n]);if(d.edit){$('ddone').checked=d.done;$('dhoy').checked=d.hoy}}render()};
+render();
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+if(window.claude?.use){
+$('where').textContent='Conectando con tu cuenta…';
+claude.use('db').then(x=>{if(!x){$('where').textContent='Guardado solo en este navegador.';return}db=x;
+db.collection('plan').limit(1000).onSnapshot(s=>{if(s.metadata?.fromCache&&!ready)return;const n={};s.docs.forEach(d=>n[d.id]=d.data());S={...n,...pend};local();if(!ready){ready=true;Object.keys(pend).forEach(send);$('where').textContent='Guardado en tu cuenta de Claude. Solo tú lo ves.'}render()},()=>{$('where').textContent='No se pudo abrir lo guardado en tu cuenta. Los cambios quedan en este navegador.'})}).catch(()=>{$('where').textContent='Guardado solo en este navegador.'});
+claude.use('desktop').then(async d=>{if(await d?.install?.state()==='available'){$('inst').hidden=false;$('inst').onclick=()=>d.install.request()}}).catch(()=>{});
+}
+}
+</script></body></html>
